@@ -730,11 +730,9 @@ canvas {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.8rem 1.5rem;
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(182, 255, 134, 0.15);
+  margin-top: 2rem;
 }
 
 .rlvision-launch,
@@ -750,17 +748,59 @@ canvas {
 }
 
 .rlvision-launch {
-  padding: 0.9rem 1.2rem;
-  border: 1px solid var(--rlvision-accent);
-  border-radius: 0.5rem;
-  background: var(--rlvision-accent);
-  color: #0b1a0d;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 16.5rem;
+  min-height: 3.75rem;
+  padding: 0.5rem 0.85rem 0.5rem 1rem;
+  border: 1px solid rgba(182, 255, 134, 0.5);
+  border-radius: 0.9rem;
+  background: linear-gradient(115deg, #1b3424, #0c1b13 65%, #0a1510);
+  color: #f0f9ed;
+  box-shadow: inset 0 1px 0 rgba(220, 255, 207, 0.12), 0 10px 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rlvision-launch-label {
+  flex: 1;
+  font-size: 1.05rem;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
+.rlvision-launch-icon {
+  display: grid;
+  flex: 0 0 2.5rem;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--rlvision-accent);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.rlvision-launch-icon svg {
+  width: 1.65rem;
+  height: 1.65rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .rlvision-launch:hover {
-  background: #ceffad;
-  box-shadow: 0 0 24px rgba(182, 255, 134, 0.18);
+  transform: translateY(-2px);
+  border-color: #caffaa;
+  background: linear-gradient(115deg, #25472e, #10271a 65%, #0d1e14);
+  box-shadow: inset 0 1px 0 rgba(220, 255, 207, 0.18), 0 14px 30px rgba(0, 0, 0, 0.36), 0 0 22px rgba(182, 255, 134, 0.13);
+}
+
+.rlvision-launch:hover .rlvision-launch-icon {
+  transform: translate(3px, -3px);
+  filter: drop-shadow(0 0 6px rgba(182, 255, 134, 0.55));
+}
+
+.rlvision-launch:active {
+  transform: translateY(0);
 }
 
 .rlvision-about {
@@ -1003,6 +1043,7 @@ canvas {
 
   .rlvision-actions .rlvision-launch {
     width: 100%;
+    min-width: 0;
   }
 
   .rlvision-capabilities {
@@ -1021,8 +1062,15 @@ canvas {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rlvision-launch {
+  .rlvision-launch,
+  .rlvision-launch-icon {
     transition: none;
+  }
+
+  .rlvision-launch:hover,
+  .rlvision-launch:active,
+  .rlvision-launch:hover .rlvision-launch-icon {
+    transform: none;
   }
 }
 
