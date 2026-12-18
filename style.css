@@ -126,28 +126,23 @@ html, body {
 .education-filter-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  width: 100%;
+  align-items: center;
+  gap: 0.55rem;
   justify-content: center;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0.3rem;
-  border: 1px solid rgba(96, 165, 250, 0.16);
-  border-radius: 0.9rem;
-  background: rgba(18, 33, 58, 0.62);
-  box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.04);
+  color: #cbd5e1;
+  margin: 0;
 }
 
 .edu-filter-btn {
   appearance: none;
-  border: 1px solid transparent;
+  border: 0;
   background: transparent;
   color: #cbd5e1;
-  padding: 0.55rem 1rem;
-  border-radius: 0.7rem;
+  padding: 0;
+  line-height: inherit;
+  border-radius: .2rem;
   cursor: pointer;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-weight: 600;
   box-shadow: none;
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
@@ -159,29 +154,90 @@ html, body {
 }
 
 .edu-filter-btn:focus-visible {
-  outline: 2px solid rgba(57, 255, 20, 0.45);
+  outline: 2px solid rgb(var(--school-accent, 57 255 20) / 0.45);
   outline-offset: 2px;
 }
 
 .edu-filter-btn.active {
   background: transparent;
   border-color: transparent;
-  color: #39ff14;
-  text-shadow: 0 0 10px rgba(57, 255, 20, 0.25);
+  color: color-mix(in srgb, rgb(var(--school-accent)) 45%, white);
+  text-shadow: 0 0 8px rgb(var(--school-accent) / .75),
+    0 0 16px rgb(var(--school-accent) / .35);
+}
+
+.course-group[aria-hidden="true"] {
+  display: none;
+}
+
+.education-school {
+  border: 1px solid rgb(var(--school-accent) / .35);
+  border-top: 2px solid rgb(var(--school-accent) / .75);
+  border-radius: .85rem;
+  background: linear-gradient(180deg, rgb(var(--school-accent) / .12), transparent 9rem),
+    rgba(15, 23, 42, .48);
+  padding: clamp(.75rem, 2vw, 1.5rem);
+}
+
+.education-school + .education-school {
+  margin-top: 1.5rem;
+}
+
+.education-school--umd {
+  --school-accent: 226 24 51;
+}
+
+.education-school--nyu {
+  --school-accent: 165 112 232;
+}
+
+.education-school-heading {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 1.25rem .75rem;
+  text-align: center;
+}
+
+.education-school-heading h3 {
+  margin: 0;
+  color: color-mix(in srgb, rgb(var(--school-accent)) 65%, white);
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.education-school-heading p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.education-school-heading .education-degree {
+  color: #a7b2c2;
+  font-size: .78rem;
+  font-weight: 400;
+  letter-spacing: .035em;
+}
+
+.education-school-heading .education-active-subject {
+  color: color-mix(in srgb, rgb(var(--school-accent)) 45%, white);
+  font-weight: 600;
+  text-shadow: 0 0 8px rgb(var(--school-accent) / .75),
+    0 0 16px rgb(var(--school-accent) / .35);
 }
 
 .course-tile {
   background:
-    radial-gradient(circle at top left, rgba(57, 255, 20, 0.14), transparent 34%),
+    radial-gradient(circle at top left, rgb(var(--school-accent, 57 255 20) / 0.14), transparent 34%),
     linear-gradient(135deg, rgba(55, 65, 81, 0.86), rgba(31, 41, 55, 0.8)),
     repeating-linear-gradient(
       0deg,
-      rgba(57, 255, 20, 0.05) 0 1px,
+      rgb(var(--school-accent, 57 255 20) / 0.05) 0 1px,
       transparent 1px 18px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(57, 255, 20, 0.05) 0 1px,
+      rgb(var(--school-accent, 57 255 20) / 0.05) 0 1px,
       transparent 1px 18px
     );
   padding: 0.75rem;
@@ -195,27 +251,9 @@ html, body {
   gap: 0.25rem;
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(57, 255, 20, 0.12);
-  box-shadow: inset 0 0 0 1px rgba(57, 255, 20, 0.04);
+  border: 1px solid rgb(var(--school-accent, 57 255 20) / 0.12);
+  box-shadow: inset 0 0 0 1px rgb(var(--school-accent, 57 255 20) / 0.04);
   transition: transform 0.32s ease, box-shadow 0.32s ease;
-}
-
-.course-tile:not(.locked-course)::before {
-  content: "UNLOCKED";
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  padding: 0.17rem 0.45rem;
-  border: 1px solid rgba(57, 255, 20, 0.4);
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.8);
-  color: rgba(57, 255, 20, 0.82);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  opacity: 0.9;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  pointer-events: none;
 }
 
 .course-tile h4 {
@@ -228,6 +266,7 @@ html, body {
 
 .course-tile p {
   margin: 0;
+  font-size: 0.8rem;
   opacity: 0;
   max-height: 0;
   overflow: hidden;
@@ -237,13 +276,8 @@ html, body {
 
 .course-tile:hover {
   transform: translateY(-4px);
-  box-shadow: inset 0 0 0 1px rgba(57, 255, 20, 0.12),
+  box-shadow: inset 0 0 0 1px rgb(var(--school-accent, 57 255 20) / 0.12),
     0 12px 24px rgba(0, 0, 0, 0.35);
-}
-
-.course-tile:not(.locked-course):hover::before {
-  opacity: 0;
-  transform: scale(0.85);
 }
 
 .course-tile:hover h4 {
@@ -271,21 +305,6 @@ html, body {
     0 12px 24px rgba(0, 0, 0, 0.35);
 }
 
-.course-tile.locked-course::before {
-  content: "LOCKED";
-  position: absolute;
-  top: 0.7rem;
-  right: 0.7rem;
-  padding: 0.17rem 0.45rem;
-  border: 1px solid rgba(148, 163, 184, 0.38);
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.85);
-  color: rgba(226, 232, 240, 0.82);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-}
-
 .course-tile.locked-course::after {
   content: "";
   position: absolute;
@@ -300,7 +319,6 @@ html, body {
 }
 
 .course-tile.locked-course h4 {
-  padding-top: 1.15rem;
   color: rgba(226, 232, 240, 0.88);
 }
 
@@ -1089,6 +1107,7 @@ canvas {
 
 .certifications-section {
   grid-column: 1 / -1;
+  scroll-margin-top: 6rem;
 }
 
 .home-section + .home-section,
@@ -1131,7 +1150,7 @@ canvas {
 
 .home-section-link:focus-visible,
 .home-section .project-card a:focus-visible,
-.home-section .credential-action:focus-visible {
+.home-section .credential:focus-visible {
   outline: 2px solid #39ff14;
   outline-offset: 4px;
 }
@@ -1226,7 +1245,8 @@ canvas {
   font-size: 0.75rem;
 }
 
-.project-card {
+.project-card,
+.credential {
   position: relative;
   border: 1px solid rgba(57, 255, 20, 0.14);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
@@ -1498,262 +1518,106 @@ canvas {
   white-space: nowrap;
 }
 
-/* Certifications: a unified credential list, newest first. */
-.certifications-intro {
-  margin: 0.65rem 0 0;
-  color: #98a59f;
-  font-size: 0.8rem;
-  line-height: 1.6;
-}
-
-.certifications-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.45rem 0.7rem;
-  border: 1px solid rgba(57, 255, 20, 0.2);
-  border-radius: 0.35rem;
-  color: #b9e9ad;
-  background: rgba(57, 255, 20, 0.04);
-  font-size: 0.72rem;
-  white-space: nowrap;
-}
-
-.certifications-count > span {
-  color: #39ff14;
-}
-
-.credentials-panel {
-  --credential-columns: minmax(0, 1fr) 10.5rem 11rem;
-  --credential-gap: 1.5rem;
-  border: 1px solid rgba(57, 255, 20, 0.14);
-  border-radius: 0.75rem;
-  background: rgba(31, 41, 55, 0.7);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-}
-
-.credentials-head,
-.credential {
-  display: grid;
-  grid-template-columns: var(--credential-columns);
-  align-items: center;
-  column-gap: var(--credential-gap);
-  padding-inline: 1.5rem;
-}
-
-.credentials-head {
-  padding-block: 0.85rem;
-  border-radius: 0.75rem 0.75rem 0 0;
-  background: rgba(55, 65, 81, 0.45);
-  color: #cbd5e1;
-  font-size: 0.62rem;
-  line-height: 1.5;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.credentials-source {
-  justify-self: end;
+/* Certifications */
+.certifications-section .home-section-heading {
+  justify-content: center;
+  text-align: center;
 }
 
 .credentials-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.credentials-list > li {
-  border-top: 1px solid rgba(148, 163, 184, 0.16);
-}
-
-.credential {
-  min-width: 0;
-  padding-block: 1.4rem;
-  color: #edf4ef;
-  text-decoration: none;
-  background: transparent;
-  box-shadow: inset 3px 0 rgb(var(--credential-accent));
-}
-
-.credentials-list > li:last-child .credential {
-  border-radius: 0 0 0.75rem 0.75rem;
-}
-
-.home-section .credential-action:focus-visible {
-  outline-color: rgb(var(--credential-accent));
-  outline-offset: 4px;
-}
-
-.credential-identity {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-width: 0;
-}
-
 .credential--comptia {
-  --credential-accent: 255, 65, 85;
+  --brand: 238 51 65;
 }
 
 .credential--aws {
-  --credential-accent: 255, 153, 0;
+  --brand: 255 153 0;
 }
 
 .credential--google {
-  --credential-accent: 66, 145, 255;
+  --brand: 66 133 244;
+}
+
+.credential {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.15rem;
+  border-radius: .6rem;
+  border-color: rgb(var(--brand) / .38);
+  background: linear-gradient(120deg, rgb(var(--brand) / .19), rgb(var(--brand) / .025) 85%),
+    #161e2a;
+  color: white;
+  text-decoration: none;
 }
 
 .credential-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 3.25rem;
-  height: 3.25rem;
-  border: 1px solid rgba(var(--credential-accent), 0.8);
-  border-radius: 0.65rem;
-  background: linear-gradient(
-    135deg,
-    rgba(var(--credential-accent), 0.48),
-    rgba(var(--credential-accent), 0.2)
-  );
-  box-shadow: 0 0 18px rgba(var(--credential-accent), 0.22);
-}
-
-.credential-logo img {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 6rem;
+  height: 1.75rem;
   object-fit: contain;
+  object-position: left center;
 }
 
-.credential--comptia .credential-logo img {
-  width: 2.3rem;
+.credential-arrow {
+  position: absolute;
+  top: 1.55rem;
+  right: 1.15rem;
+  width: .95rem;
+  height: .95rem;
+  stroke: color-mix(in srgb, rgb(var(--brand)) 65%, white);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
 }
 
-.credential--aws .credential-logo img {
-  width: 1.7rem;
+.credential:is(:hover, :focus-visible) {
+  border-color: rgb(var(--brand) / .85);
+  box-shadow: 0 8px 24px rgb(var(--brand) / .16);
 }
 
-.credential-name {
-  min-width: 0;
+.home-section .credential:focus-visible {
+  outline-color: color-mix(in srgb, rgb(var(--brand)) 65%, white);
 }
 
-.credential-issuer {
-  margin: 0 0 0.3rem;
-  color: color-mix(in srgb, rgb(var(--credential-accent)) 75%, white);
-  font-size: 0.65rem;
-  line-height: 1.5;
-  letter-spacing: 0.06em;
+.credential:is(:hover, :focus-visible) .credential-arrow {
+  stroke: white;
 }
 
 .credential-title {
-  margin: 0;
-  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
-  font-weight: 600;
-  line-height: 1.45;
+  margin: 1rem 0 .35rem;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .credential-date {
-  color: #b8c2d1;
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
-
-.credential-date-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.credential-action {
-  display: inline-block;
-  justify-self: end;
-  align-self: center;
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
-  white-space: nowrap;
-  color: color-mix(in srgb, rgb(var(--credential-accent)) 75%, white);
-  font-size: 0.7rem;
-  line-height: 1.5;
-  transition: color 180ms ease;
-}
-
-.credential-action:hover,
-.credential-action:focus-visible {
-  color: color-mix(in srgb, rgb(var(--credential-accent)) 60%, white);
+  margin-top: auto;
+  color: #aebccd;
+  font-size: .78rem;
 }
 
 @media (max-width: 1199px) {
-  .credentials-panel {
-    --credential-columns: minmax(0, 1fr) 9rem 9rem;
-    --credential-gap: 1rem;
-  }
-
-  .credentials-source {
-    display: none;
+  .credentials-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 799px) {
-  .credentials-head {
-    display: none;
+@media (max-width: 639px) {
+  .credentials-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
   }
 
-  .credentials-list > li:first-child {
-    border-top: 0;
-  }
-
-  .credentials-list > li:first-child .credential {
-    border-radius: 0.75rem 0.75rem 0 0;
-  }
-
-  .credential {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.55rem 0.75rem;
-    padding: 1.15rem;
-  }
-
-  .credential-identity {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    gap: 0.85rem;
-  }
-
-  .credential-logo {
-    flex-basis: 2.75rem;
-    height: 2.75rem;
-  }
-
-  .credential-action {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  .credential-date {
-    grid-column: 1;
-    grid-row: 2;
-    font-size: 0.68rem;
-    color: #8b9b90;
-  }
-
-  .credential-date-label {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    clip-path: none;
-    white-space: normal;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .credential,
-  .credential-action {
-    transition: none;
+  .credential-title {
+    margin-top: .6rem;
   }
 }
 

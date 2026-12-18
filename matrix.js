@@ -147,32 +147,15 @@ function getSampleTitle(sample) {
   return titles[sample] || 'Writing Sample';
 }
 
-// Course filtering functionality
 function filterCourses(category) {
-  // Update active button
-  document.querySelectorAll('.edu-filter-btn').forEach(btn => {
-    btn.classList.remove('active');
-  });
-  document.getElementById(`${category}-btn`).classList.add('active');
-  
-  // Show/hide courses based on category
-  const allCourses = document.querySelectorAll('.course-tile');
-  
-  allCourses.forEach(course => {
-    if (course.classList.contains(`${category}-course`)) {
-      course.style.display = '';
-    } else {
-      course.style.display = 'none';
-    }
+  document.querySelectorAll('.edu-filter-btn').forEach(button => {
+    const active = button.id === `${category}-btn`;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', active);
+    const group = document.getElementById(button.getAttribute('aria-controls'));
+    group.setAttribute('aria-hidden', !active);
   });
 }
-
-// Initialize with cs courses showing
-document.addEventListener('DOMContentLoaded', function() {
-  if (document.getElementById('cs-btn')) {
-    filterCourses('cs');
-  }
-});
 
 /************************************
  *  LEETCODE ANALYTICS FETCH LOGIC  *
