@@ -201,10 +201,33 @@ html, body {
 
 .education-school-heading h3 {
   margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.3rem, 1vw, .7rem);
   color: color-mix(in srgb, rgb(var(--school-accent)) 65%, white);
   font-size: clamp(1.3rem, 2.2vw, 1.75rem);
   line-height: 1.35;
   font-weight: 700;
+}
+
+.education-university-logo {
+  width: clamp(1.5rem, 5vw, 4rem);
+  height: 2.75rem;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgb(var(--school-accent) / .45));
+}
+
+.education-school-heading h3 span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .education-school-heading {
+    padding-inline: .25rem;
+  }
 }
 
 .education-school-heading p {
